@@ -1,0 +1,36 @@
+date,store_name,product_name,category,price,unit,municipality
+2021-01-15,City Public Market,Rice Regular,Basic Necessity,38,kg,Iligan City
+2021-01-15,City Public Market,Sugar Refined,Basic Necessity,60,kg,Iligan City
+2021-01-15,City Public Market,Cooking Oil,Basic Necessity,110,liter,Iligan City
+2021-01-15,City Public Market,Whole Chicken,Basic Necessity,160,kg,Iligan City
+2021-01-15,City Public Market,Fresh Eggs,Basic Necessity,6,piece,Iligan City
+
+2022-01-15,City Public Market,Rice Regular,Basic Necessity,40,kg,Iligan City
+2022-01-15,City Public Market,Sugar Refined,Basic Necessity,70,kg,Iligan City
+2022-01-15,City Public Market,Cooking Oil,Basic Necessity,180,liter,Iligan City
+2022-01-15,City Public Market,Whole Chicken,Basic Necessity,190,kg,Iligan City
+2022-01-15,City Public Market,Fresh Eggs,Basic Necessity,7,piece,Iligan City
+
+2023-01-15,City Public Market,Rice Regular,Basic Necessity,42,kg,Iligan City
+2023-01-15,City Public Market,Sugar Refined,Basic Necessity,80,kg,Iligan City
+2023-01-15,City Public Market,Cooking Oil,Basic Necessity,160,liter,Iligan City
+2023-01-15,City Public Market,Whole Chicken,Basic Necessity,210,kg,Iligan City
+2023-01-15,City Public Market,Fresh Eggs,Basic Necessity,8,piece,Iligan City
+
+2024-01-15,City Public Market,Rice Regular,Basic Necessity,45,kg,Iligan City
+2024-01-15,City Public Market,Sugar Refined,Basic Necessity,85,kg,Iligan City
+2024-01-15,City Public Market,Cooking Oil,Basic Necessity,155,liter,Iligan City
+2024-01-15,City Public Market,Whole Chicken,Basic Necessity,220,kg,Iligan City
+2024-01-15,City Public Market,Fresh Eggs,Basic Necessity,9,piece,Iligan City
+
+2025-01-15,City Public Market,Rice Regular,Basic Necessity,48,kg,Iligan City
+2025-01-15,City Public Market,Sugar Refined,Basic Necessity,90,kg,Iligan City
+2025-01-15,City Public Market,Cooking Oil,Basic Necessity,150,liter,Iligan City
+2025-01-15,City Public Market,Whole Chicken,Basic Necessity,230,kg,Iligan City
+2025-01-15,City Public Market,Fresh Eggs,Basic Necessity,10,piece,Iligan City
+
+2025-01-15,Robinsons Supermarket,Rice Regular,Basic Necessity,52,kg,Iligan City
+2025-01-15,Robinsons Supermarket,Sugar Refined,Basic Necessity,95,kg,Iligan City
+2025-01-15,Robinsons Supermarket,Cooking Oil,Basic Necessity,165,liter,Iligan City
+2025-01-15,Robinsons Supermarket,Whole Chicken,Basic Necessity,250,kg,Iligan City
+2025-01-15,Robinsons Supermarket,Fresh Eggs,Basic Necessity,11,piece,Iligan City

@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h2><i class="fas fa-chart-bar"></i> Price Analysis</h2>
+        <p class="text-muted">Comparative analysis, prevailing prices, and top products</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-filter"></i> Select Period</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="analysisYear" class="form-label">Year</label>
+                        <input type="number" class="form-control" id="analysisYear" value="2026" min="2020">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="analysisMonth" class="form-label">Month</label>
+                        <select class="form-control" id="analysisMonth">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary w-100" onclick="loadAnalysis()">
+                            <i class="fas fa-search"></i> Load Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Comparative Analysis -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-exchange-alt"></i> OUTPUT 1: Comparative Price Analysis</h5>
+            </div>
+            <div class="card-body">
+                <div id="comparativeTable" class="table-responsive">
+                    <p class="text-muted">Select a period above to view data</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prevailing Prices -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-balance-scale"></i> OUTPUT 3: Prevailing Prices</h5>
+            </div>
+            <div class="card-body">
+                <div id="prevailingTable" class="table-responsive">
+                    <p class="text-muted">Select a period above to view data</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Products -->
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-arrow-up"></i> OUTPUT 4a: Highest Priced Products</h5>
+            </div>
+            <div class="card-body">
+                <div id="topHighestTable" class="table-responsive">
+                    <p class="text-muted">Select a period above to view data</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-arrow-down"></i> OUTPUT 4b: Lowest Priced Products</h5>
+            </div>
+            <div class="card-body">
+                <div id="topLowestTable" class="table-responsive">
+                    <p class="text-muted">Select a period above to view data</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function loadAnalysis() {
+    const year = document.getElementById('analysisYear').value;
+    const month = document.getElementById('analysisMonth').value;
+    
+    // Load Comparative Analysis
+    fetch('/api/comparative-analysis', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({year, month})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.error) {
+            document.getElementById('comparativeTable').innerHTML = '<p class="text-danger">No data available</p>';
+        } else {
+            let html = `<table class="table table-sm table-striped"><thead class="table-dark"><tr>
+                <th>Store</th><th>Product</th><th>Previous Price</th><th>Current Price</th>
+                <th>Change (₱)</th><th>Change (%)</th><th>Status</th>
+            </tr></thead><tbody>`;
+            data.forEach(row => {
+                const statusBadge = row.status === 'Increase' ? 'bg-danger' : 
+                                   row.status === 'Decrease' ? 'bg-success' : 'bg-secondary';
+                html += `<tr>
+                    <td>${row.store_name}</td><td>${row.product_name}</td>
+                    <td>₱${row.previous_price.toFixed(2)}</td><td>₱${row.current_price.toFixed(2)}</td>
+                    <td>₱${row.price_change.toFixed(2)}</td><td>${row.percent_change.toFixed(2)}%</td>
+                    <td><span class="badge ${statusBadge}">${row.status}</span></td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('comparativeTable').innerHTML = html;
+        }
+    });
+    
+    // Load Prevailing Prices
+    fetch('/api/prevailing-prices', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({year, month})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.error) {
+            document.getElementById('prevailingTable').innerHTML = '<p class="text-danger">No data available</p>';
+        } else {
+            let html = `<table class="table table-sm table-striped"><thead class="table-dark"><tr>
+                <th>Product</th><th>Municipality</th><th>Prevailing Price</th>
+            </tr></thead><tbody>`;
+            data.forEach(row => {
+                html += `<tr>
+                    <td>${row.product_name}</td><td>${row.municipality}</td>
+                    <td><strong>₱${row.prevailing_price.toFixed(2)}</strong></td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('prevailingTable').innerHTML = html;
+        }
+    });
+    
+    // Load Top Highest
+    fetch('/api/top-products', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({year, month, metric: 'highest'})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.error) {
+            document.getElementById('topHighestTable').innerHTML = '<p class="text-danger">No data available</p>';
+        } else {
+            let html = `<table class="table table-sm table-striped"><thead class="table-dark"><tr>
+                <th>Rank</th><th>Product</th><th>Price</th>
+            </tr></thead><tbody>`;
+            data.forEach(row => {
+                html += `<tr>
+                    <td><strong>${row.rank}</strong></td><td>${row.product_name}</td>
+                    <td>₱${row.average_price.toFixed(2)}</td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('topHighestTable').innerHTML = html;
+        }
+    });
+    
+    // Load Top Lowest
+    fetch('/api/top-products', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({year, month, metric: 'lowest'})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.error) {
+            document.getElementById('topLowestTable').innerHTML = '<p class="text-danger">No data available</p>';
+        } else {
+            let html = `<table class="table table-sm table-striped"><thead class="table-dark"><tr>
+                <th>Rank</th><th>Product</th><th>Price</th>
+            </tr></thead><tbody>`;
+            data.forEach(row => {
+                html += `<tr>
+                    <td><strong>${row.rank}</strong></td><td>${row.product_name}</td>
+                    <td>₱${row.average_price.toFixed(2)}</td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('topLowestTable').innerHTML = html;
+        }
+    });
+}
+
+// Set default month to current
+document.getElementById('analysisMonth').value = new Date().getMonth() + 1;
+</script>
+{% endblock %}

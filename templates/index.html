@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h1 class="display-4">
+            <i class="fas fa-chart-line text-primary"></i> Price Monitoring Dashboard
+        </h1>
+        <p class="lead text-muted">Track and analyze basic necessity prices across Iligan City</p>
+    </div>
+</div>
+
+<!-- Alerts -->
+{% if reminders_count > 0 %}
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <i class="fas fa-exclamation-triangle"></i>
+    <strong>{{ reminders_count }} Data Submission Reminder(s)</strong>
+    <a href="/reminders" class="alert-link">View Details</a>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+<!-- Summary Cards -->
+{% if summary %}
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-left-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small">Total Records</p>
+                        <h3 class="mb-0">{{ summary.total_records }}</h3>
+                    </div>
+                    <i class="fas fa-list fa-2x text-primary opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card border-left-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small">Products</p>
+                        <h3 class="mb-0">{{ summary.products }}</h3>
+                    </div>
+                    <i class="fas fa-box fa-2x text-success opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card border-left-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small">Stores</p>
+                        <h3 class="mb-0">{{ summary.stores }}</h3>
+                    </div>
+                    <i class="fas fa-store fa-2x text-info opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card border-left-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-muted small">Data Period</p>
+                        <small class="mb-0">{{ summary.date_range }}</small>
+                    </div>
+                    <i class="fas fa-calendar fa-2x text-warning opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-lightning-bolt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a href="/data-management" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-plus"></i> Add Price Data
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="/analysis" class="btn btn-outline-success w-100">
+                            <i class="fas fa-chart-bar"></i> Analyze Prices
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="/visualizations" class="btn btn-outline-info w-100">
+                            <i class="fas fa-image"></i> View Charts
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="/reports" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </a>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6 mb-2">
+                        <button class="btn btn-success w-100" onclick="createSampleData()">
+                            <i class="fas fa-database"></i> Create Sample Data
+                        </button>
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <a href="/reminders" class="btn btn-warning w-100">
+                            <i class="fas fa-bell"></i> Data Submission Reminders
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Months -->
+{% if available_months %}
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar"></i> Available Data Periods</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for month_info in available_months %}
+                    <div class="col-md-2 mb-2">
+                        <div class="badge bg-light text-dark p-2" style="font-size: 0.9rem; width: 100%; display: block; text-align: center;">
+                            <i class="fas fa-check-circle text-success"></i><br>
+                            {{ month_info.year }}-{{ "%02d"|format(month_info.month) }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="fas fa-info-circle"></i>
+    <strong>No data available yet.</strong> Click "Create Sample Data" to get started.
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function createSampleData() {
+    if (confirm('This will create sample data for the last 3 months. Continue?')) {
+        fetch('/create-sample-data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ ' + data.message);
+                location.reload();
+            } else {
+                alert('❌ Error: ' + data.error);
+            }
+        })
+        .catch(error => {
+            alert('Error: ' + error);
+        });
+    }
+}
+</script>
+{% endblock %}

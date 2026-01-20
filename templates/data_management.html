@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h2><i class="fas fa-database"></i> Data Management</h2>
+        <p class="text-muted">Add, import, and manage price data</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Add Single Record -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Add Single Record</h5>
+            </div>
+            <div class="card-body">
+                <form id="addRecordForm">
+                    <div class="mb-3">
+                        <label for="recordDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="recordDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="storeName" class="form-label">Store</label>
+                        <input type="text" class="form-control" id="storeName" list="storeList" placeholder="Select or type store" required>
+                        <datalist id="storeList">
+                            {% for store in stores %}
+                            <option value="{{ store }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="mb-3">
+                        <label for="productName" class="form-label">Product</label>
+                        <input type="text" class="form-control" id="productName" list="productList" placeholder="Select or type product" required>
+                        <datalist id="productList">
+                            {% for product in products %}
+                            <option value="{{ product }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <input type="text" class="form-control" id="category" list="categoryList" placeholder="Select or type category" required>
+                        <datalist id="categoryList">
+                            {% for category in categories %}
+                            <option value="{{ category }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="price" class="form-label">Price (PHP)</label>
+                            <input type="number" class="form-control" id="price" step="0.01" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="unit" class="form-label">Unit</label>
+                            <input type="text" class="form-control" id="unit" placeholder="kg, liter, dozen" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="municipality" class="form-label">Municipality</label>
+                        <input type="text" class="form-control" id="municipality" value="Iligan City" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-save"></i> Add Record
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bulk Import -->
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-file-import"></i> Import CSV</h5>
+            </div>
+            <div class="card-body">
+                <form id="importForm">
+                    <div class="mb-3">
+                        <label for="csvFile" class="form-label">CSV File</label>
+                        <input type="file" class="form-control" id="csvFile" accept=".csv" required>
+                        <small class="text-muted">
+                            Required columns: date, store_name, product_name, category, price, unit, municipality
+                        </small>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-upload"></i> Import Data
+                    </button>
+                </form>
+                
+                <hr>
+                
+                <h6>CSV Format Example:</h6>
+                <small>
+                    <pre>date,store_name,product_name,category,price,unit,municipality
+2026-01-15,Gaisano Mall,NFA Rice,Rice,45.50,kg,Iligan City</pre>
+                </small>
+                
+                <a href="{{ url_for('static', filename='sample_import.csv') }}" class="btn btn-outline-secondary w-100 mt-2">
+                    <i class="fas fa-download"></i> Download Sample CSV
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Data Summary -->
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Data Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <p class="text-muted small">Total Records</p>
+                        <h4>{{ total_records }}</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="text-muted small">Stores</p>
+                        <h4>{{ stores|length }}</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="text-muted small">Products</p>
+                        <h4>{{ products|length }}</h4>
+                    </div>
+                    <div class="col-md-3">
+                        <p class="text-muted small">Categories</p>
+                        <h4>{{ categories|length }}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Months -->
+{% if available_months %}
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar"></i> Available Months</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for month_info in available_months %}
+                    <div class="col-md-2 mb-2">
+                        <span class="badge bg-info p-2" style="font-size: 0.9rem; width: 100%; display: block; text-align: center;">
+                            {{ month_info.year }}-{{ "%02d"|format(month_info.month) }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Add Record Form
+document.getElementById('addRecordForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const data = {
+        date: document.getElementById('recordDate').value,
+        store: document.getElementById('storeName').value,
+        product: document.getElementById('productName').value,
+        category: document.getElementById('category').value,
+        price: document.getElementById('price').value,
+        unit: document.getElementById('unit').value,
+        municipality: document.getElementById('municipality').value
+    };
+    
+    fetch('/api/add-record', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('✅ ' + data.message);
+            document.getElementById('addRecordForm').reset();
+            document.getElementById('recordDate').valueAsDate = new Date();
+        } else {
+            alert('❌ Error: ' + data.error);
+        }
+    })
+    .catch(error => alert('Error: ' + error));
+});
+
+// Import CSV
+document.getElementById('importForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData();
+    formData.append('file', document.getElementById('csvFile').files[0]);
+    
+    fetch('/api/upload-csv', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('✅ ' + data.message);
+            document.getElementById('importForm').reset();
+            setTimeout(() => location.reload(), 1000);
+        } else {
+            alert('❌ Error: ' + data.error);
+        }
+    })
+    .catch(error => alert('Error: ' + error));
+});
+
+// Set today's date as default
+document.getElementById('recordDate').valueAsDate = new Date();
+</script>
+{% endblock %}

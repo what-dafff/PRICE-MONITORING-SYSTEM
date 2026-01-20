@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h2><i class="fas fa-file-pdf"></i> Reports</h2>
+        <p class="text-muted">Generate comprehensive price analysis reports</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-cog"></i> Report Options</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-5 mb-3">
+                        <label for="reportYear" class="form-label">Year</label>
+                        <input type="number" class="form-control" id="reportYear" value="2026" min="2020">
+                    </div>
+                    <div class="col-md-5 mb-3">
+                        <label for="reportMonth" class="form-label">Month</label>
+                        <select class="form-control" id="reportMonth">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary w-100" onclick="generateReport()">
+                            <i class="fas fa-file-pdf"></i> Generate
+                        </button>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-info-circle"></i> Report Contents</h6>
+                    <ul class="mb-0 small">
+                        <li><strong>OUTPUT 1:</strong> Comparative price analysis per store per commodity</li>
+                        <li><strong>OUTPUT 3:</strong> Prevailing prices for the month</li>
+                        <li><strong>OUTPUT 4:</strong> Top 5 products (highest, lowest, increases, decreases)</li>
+                        <li><strong>BONUS:</strong> Summary statistics and trends</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Text Report Display -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-file-text"></i> Text Report</h5>
+            </div>
+            <div class="card-body">
+                <div id="reportContainer" style="max-height: 600px; overflow-y: auto; background-color: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; white-space: pre-wrap; word-wrap: break-word;">
+                    <p class="text-muted">Report will appear here</p>
+                </div>
+                
+                <div class="mt-3">
+                    <button class="btn btn-info" onclick="copyReportText()">
+                        <i class="fas fa-copy"></i> Copy Text
+                    </button>
+                    <button class="btn btn-success" onclick="downloadReportText()">
+                        <i class="fas fa-download"></i> Download TXT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Excel Export -->
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-file-excel"></i> Excel Export</h5>
+            </div>
+            <div class="card-body text-center">
+                <p class="text-muted mb-3">Export all analysis results to Excel format with multiple sheets</p>
+                <button class="btn btn-success btn-lg w-100" onclick="exportExcel()">
+                    <i class="fas fa-download"></i> Export to Excel
+                </button>
+                
+                <div class="alert alert-info mt-3 small">
+                    <strong>Excel file includes:</strong><br>
+                    • Summary Statistics<br>
+                    • Comparative Analysis<br>
+                    • Prevailing Prices<br>
+                    • Top Products (All categories)
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentReport = '';
+
+function generateReport() {
+    const year = document.getElementById('reportYear').value;
+    const month = document.getElementById('reportMonth').value;
+    
+    const container = document.getElementById('reportContainer');
+    container.innerHTML = '<p class="text-info"><i class="fas fa-spinner fa-spin"></i> Generating report...</p>';
+    
+    fetch('/api/generate-report', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({year, month})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            currentReport = data.report;
+            container.innerHTML = data.report;
+        } else {
+            container.innerHTML = `<p class="text-danger"><i class="fas fa-exclamation-circle"></i> ${data.error}</p>`;
+        }
+    })
+    .catch(error => {
+        container.innerHTML = `<p class="text-danger">Error: ${error}</p>`;
+    });
+}
+
+function copyReportText() {
+    if (currentReport) {
+        navigator.clipboard.writeText(currentReport).then(() => {
+            alert('✅ Report copied to clipboard');
+        });
+    } else {
+        alert('⚠️ Generate a report first');
+    }
+}
+
+function downloadReportText() {
+    if (currentReport) {
+        const element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(currentReport));
+        element.setAttribute('download', `report_${new Date().toISOString().slice(0,10)}.txt`);
+        element.style.display = 'none';
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+    } else {
+        alert('⚠️ Generate a report first');
+    }
+}
+
+function exportExcel() {
+    const year = document.getElementById('reportYear').value;
+    const month = document.getElementById('reportMonth').value;
+    
+    fetch('/api/export-excel', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({year, month})
+    })
+    .then(r => {
+        if (r.ok) return r.blob();
+        throw new Error('Failed to generate Excel');
+    })
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `analysis_${year}_${String(month).padStart(2, '0')}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        alert('✅ Excel file downloaded');
+    })
+    .catch(error => {
+        alert('❌ Error: ' + error);
+    });
+}
+
+// Set default month
+document.getElementById('reportMonth').value = new Date().getMonth() + 1;
+</script>
+{% endblock %}

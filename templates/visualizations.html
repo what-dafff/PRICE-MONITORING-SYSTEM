@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h2><i class="fas fa-image"></i> Visualizations</h2>
+        <p class="text-muted">OUTPUT 2: Price trend charts and graphical comparisons</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-filter"></i> Chart Options</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="vizYear" class="form-label">Year</label>
+                        <input type="number" class="form-control" id="vizYear" value="2026" min="2020">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="vizMonth" class="form-label">Month</label>
+                        <select class="form-control" id="vizMonth">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="vizProduct" class="form-label">Product (for trends)</label>
+                        <select class="form-control" id="vizProduct">
+                            <option value="">Select a product...</option>
+                            {% for product in products %}
+                            <option value="{{ product }}">{{ product }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label>&nbsp;</label>
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" class="btn btn-outline-info" onclick="generateChart('monthly_comparison')">
+                                <i class="fas fa-chart-bar"></i> Monthly
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Tabs -->
+<div class="row">
+    <div class="col-lg-12">
+        <ul class="nav nav-tabs mb-4" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="monthlyTab" data-bs-toggle="tab" href="#monthlyChart" role="tab">
+                    <i class="fas fa-chart-bar"></i> Monthly Comparison
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="prevailingTab" data-bs-toggle="tab" href="#prevailingChart" role="tab">
+                    <i class="fas fa-chart-pie"></i> Prevailing Prices
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="topHighestTab" data-bs-toggle="tab" href="#topHighestChart" role="tab">
+                    <i class="fas fa-arrow-up"></i> Top Highest
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="topLowestTab" data-bs-toggle="tab" href="#topLowestChart" role="tab">
+                    <i class="fas fa-arrow-down"></i> Top Lowest
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="trendTab" data-bs-toggle="tab" href="#trendChart" role="tab">
+                    <i class="fas fa-line-chart"></i> Price Trend
+                </a>
+            </li>
+        </ul>
+        
+        <div class="tab-content">
+            <div id="monthlyChart" class="tab-pane fade show active">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div id="monthlyChartContainer" class="chart-container">
+                            <p class="text-muted">Click "Monthly" button above to generate chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="prevailingChart" class="tab-pane fade">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <button class="btn btn-info mb-3" onclick="generateChart('prevailing')">
+                            <i class="fas fa-chart-pie"></i> Generate Chart
+                        </button>
+                        <div id="prevailingChartContainer" class="chart-container">
+                            <p class="text-muted">Click the button above to generate chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="topHighestChart" class="tab-pane fade">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <button class="btn btn-success mb-3" onclick="generateChart('top_highest')">
+                            <i class="fas fa-arrow-up"></i> Generate Chart
+                        </button>
+                        <div id="topHighestChartContainer" class="chart-container">
+                            <p class="text-muted">Click the button above to generate chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="topLowestChart" class="tab-pane fade">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <button class="btn btn-warning mb-3" onclick="generateChart('top_lowest')">
+                            <i class="fas fa-arrow-down"></i> Generate Chart
+                        </button>
+                        <div id="topLowestChartContainer" class="chart-container">
+                            <p class="text-muted">Click the button above to generate chart</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="trendChart" class="tab-pane fade">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <button class="btn btn-danger mb-3" onclick="generateChart('trend')">
+                            <i class="fas fa-line-chart"></i> Generate Trend
+                        </button>
+                        <div id="trendChartContainer" class="chart-container">
+                            <p class="text-muted">Select a product and click the button above</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function generateChart(type) {
+    const year = document.getElementById('vizYear').value;
+    const month = document.getElementById('vizMonth').value;
+    const product = document.getElementById('vizProduct').value;
+    
+    if (type === 'trend' && !product) {
+        alert('Please select a product for trend analysis');
+        return;
+    }
+    
+    const containerMap = {
+        'monthly_comparison': 'monthlyChartContainer',
+        'prevailing': 'prevailingChartContainer',
+        'top_highest': 'topHighestChartContainer',
+        'top_lowest': 'topLowestChartContainer',
+        'trend': 'trendChartContainer'
+    };
+    
+    const container = document.getElementById(containerMap[type]);
+    container.innerHTML = '<p class="text-info"><i class="fas fa-spinner fa-spin"></i> Generating chart...</p>';
+    
+    fetch('/api/generate-chart', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({type, year, month, product})
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            container.innerHTML = `<img src="${data.image}" style="max-width: 100%; height: auto; border-radius: 8px;">`;
+        } else {
+            container.innerHTML = `<p class="text-danger"><i class="fas fa-exclamation-circle"></i> ${data.error}</p>`;
+        }
+    })
+    .catch(error => {
+        container.innerHTML = `<p class="text-danger">Error: ${error}</p>`;
+    });
+}
+
+// Set default month
+document.getElementById('vizMonth').value = new Date().getMonth() + 1;
+</script>
+
+<style>
+.chart-container {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.chart-container img {
+    display: block;
+    margin: 0 auto;
+}
+</style>
+{% endblock %}

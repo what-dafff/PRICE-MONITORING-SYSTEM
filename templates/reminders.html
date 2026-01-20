@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h2><i class="fas fa-bell"></i> Data Submission Reminders</h2>
+        <p class="text-muted">Manage data submission deadlines and track submission status</p>
+    </div>
+</div>
+
+<!-- Submission Status -->
+<div class="row mb-4">
+    <div class="col-lg-8 mx-auto">
+        <div id="statusCard" class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-hourglass-half"></i> Submission Status</h5>
+            </div>
+            <div class="card-body">
+                <div id="statusContent" class="text-center">
+                    <p class="text-muted"><i class="fas fa-spinner fa-spin"></i> Loading status...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reminder Report -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Reminder Report</h5>
+            </div>
+            <div class="card-body">
+                <pre style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; overflow-x: auto;">{{ reminder_report }}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function loadStatus() {
+    fetch('/api/submission-status')
+    .then(r => r.json())
+    .then(data => {
+        const isOverdue = data.is_overdue;
+        const daysUntil = data.days_until;
+        let statusBadge, statusText, icon;
+        
+        if (isOverdue) {
+            statusBadge = 'bg-danger';
+            statusText = '🔴 OVERDUE';
+            icon = 'fas fa-exclamation-circle';
+        } else if (daysUntil === 0) {
+            statusBadge = 'bg-danger';
+            statusText = '⚠️ TODAY IS DEADLINE';
+            icon = 'fas fa-calendar-day';
+        } else if (daysUntil <= 3) {
+            statusBadge = 'bg-warning';
+            statusText = '⚡ URGENT';
+            icon = 'fas fa-exclamation';
+        } else {
+            statusBadge = 'bg-success';
+            statusText = '✅ ON TRACK';
+            icon = 'fas fa-check-circle';
+        }
+        
+        let html = `
+            <div class="alert alert-${statusBadge === 'bg-danger' ? 'danger' : statusBadge === 'bg-warning' ? 'warning' : 'success'}" role="alert">
+                <h4 class="alert-heading">
+                    <i class="${icon}"></i> ${statusText}
+                </h4>
+                
+                <hr>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Next Submission Date:</strong></p>
+                        <p class="h5">${data.submission_date}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Days Until Deadline:</strong></p>
+                        <p class="h5">${Math.abs(daysUntil)} days</p>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h6>Upcoming Reminders:</h6>
+                <ul>
+        `;
+        
+        data.reminders.forEach(r => {
+            html += `<li>${r.date} (${r.days_before} days before)</li>`;
+        });
+        
+        html += `
+                </ul>
+                
+                <hr>
+                
+                <p class="mb-0"><small><strong>💡 Tip:</strong> Ensure all price data is accurate and complete before submission.</small></p>
+            </div>
+        `;
+        
+        document.getElementById('statusContent').innerHTML = html;
+    })
+    .catch(error => {
+        document.getElementById('statusContent').innerHTML = `<p class="text-danger">Error loading status: ${error}</p>`;
+    });
+}
+
+// Load status on page load
+loadStatus();
+
+// Refresh every 5 minutes
+setInterval(loadStatus, 5 * 60 * 1000);
+</script>
+{% endblock %}

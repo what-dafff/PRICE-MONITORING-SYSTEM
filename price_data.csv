@@ -1,0 +1,56 @@
+date,year,month,store_name,product_name,category,price,unit,municipality
+2026-01-15,2026,1,Gaisano Mall,NFA Rice,Rice,45.5,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,NFA Rice,Rice,44.0,kg,Iligan City
+2026-01-15,2026,1,Public Market,NFA Rice,Rice,43.5,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Commercial Rice,Rice,58.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Commercial Rice,Rice,56.5,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Tilapia,Fish,125.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Tilapia,Fish,120.0,kg,Iligan City
+2026-01-15,2026,1,Public Market,Tilapia,Fish,115.0,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Bangus,Fish,185.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Bangus,Fish,180.0,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Pork,Meat,290.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Pork,Meat,285.0,kg,Iligan City
+2026-01-15,2026,1,Public Market,Pork,Meat,280.0,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Chicken,Meat,185.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Chicken,Meat,180.0,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Tomato,Vegetables,85.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Tomato,Vegetables,82.0,kg,Iligan City
+2026-01-15,2026,1,Public Market,Tomato,Vegetables,75.0,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Onion,Vegetables,95.0,kg,Iligan City
+2026-01-15,2026,1,SM City Iligan,Onion,Vegetables,90.0,kg,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Chicken Eggs,Eggs,88.0,dozen,Iligan City
+2026-01-15,2026,1,SM City Iligan,Chicken Eggs,Eggs,85.0,dozen,Iligan City
+2026-01-15,2026,1,Public Market,Chicken Eggs,Eggs,82.0,dozen,Iligan City
+2026-01-15,2026,1,Gaisano Mall,Vegetable Oil,Cooking Oil,155.0,liter,Iligan City
+2026-01-15,2026,1,SM City Iligan,Vegetable Oil,Cooking Oil,150.0,liter,Iligan City
+2021-01-15,2021,1,City Public Market,Rice Regular,Basic Necessity,38.0,kg,Iligan City
+2021-01-15,2021,1,City Public Market,Sugar Refined,Basic Necessity,60.0,kg,Iligan City
+2021-01-15,2021,1,City Public Market,Cooking Oil,Basic Necessity,110.0,liter,Iligan City
+2021-01-15,2021,1,City Public Market,Whole Chicken,Basic Necessity,160.0,kg,Iligan City
+2021-01-15,2021,1,City Public Market,Fresh Eggs,Basic Necessity,6.0,piece,Iligan City
+2022-01-15,2022,1,City Public Market,Rice Regular,Basic Necessity,40.0,kg,Iligan City
+2022-01-15,2022,1,City Public Market,Sugar Refined,Basic Necessity,70.0,kg,Iligan City
+2022-01-15,2022,1,City Public Market,Cooking Oil,Basic Necessity,180.0,liter,Iligan City
+2022-01-15,2022,1,City Public Market,Whole Chicken,Basic Necessity,190.0,kg,Iligan City
+2022-01-15,2022,1,City Public Market,Fresh Eggs,Basic Necessity,7.0,piece,Iligan City
+2023-01-15,2023,1,City Public Market,Rice Regular,Basic Necessity,42.0,kg,Iligan City
+2023-01-15,2023,1,City Public Market,Sugar Refined,Basic Necessity,80.0,kg,Iligan City
+2023-01-15,2023,1,City Public Market,Cooking Oil,Basic Necessity,160.0,liter,Iligan City
+2023-01-15,2023,1,City Public Market,Whole Chicken,Basic Necessity,210.0,kg,Iligan City
+2023-01-15,2023,1,City Public Market,Fresh Eggs,Basic Necessity,8.0,piece,Iligan City
+2024-01-15,2024,1,City Public Market,Rice Regular,Basic Necessity,45.0,kg,Iligan City
+2024-01-15,2024,1,City Public Market,Sugar Refined,Basic Necessity,85.0,kg,Iligan City
+2024-01-15,2024,1,City Public Market,Cooking Oil,Basic Necessity,155.0,liter,Iligan City
+2024-01-15,2024,1,City Public Market,Whole Chicken,Basic Necessity,220.0,kg,Iligan City
+2024-01-15,2024,1,City Public Market,Fresh Eggs,Basic Necessity,9.0,piece,Iligan City
+2025-01-15,2025,1,City Public Market,Rice Regular,Basic Necessity,48.0,kg,Iligan City
+2025-01-15,2025,1,City Public Market,Sugar Refined,Basic Necessity,90.0,kg,Iligan City
+2025-01-15,2025,1,City Public Market,Cooking Oil,Basic Necessity,150.0,liter,Iligan City
+2025-01-15,2025,1,City Public Market,Whole Chicken,Basic Necessity,230.0,kg,Iligan City
+2025-01-15,2025,1,City Public Market,Fresh Eggs,Basic Necessity,10.0,piece,Iligan City
+2025-01-15,2025,1,Robinsons Supermarket,Rice Regular,Basic Necessity,52.0,kg,Iligan City
+2025-01-15,2025,1,Robinsons Supermarket,Sugar Refined,Basic Necessity,95.0,kg,Iligan City
+2025-01-15,2025,1,Robinsons Supermarket,Cooking Oil,Basic Necessity,165.0,liter,Iligan City
+2025-01-15,2025,1,Robinsons Supermarket,Whole Chicken,Basic Necessity,250.0,kg,Iligan City
+2025-01-15,2025,1,Robinsons Supermarket,Fresh Eggs,Basic Necessity,11.0,piece,Iligan City
